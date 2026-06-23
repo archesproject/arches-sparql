@@ -1,0 +1,22 @@
+*.pyc
+*.log
+node_modules
+coverage/
+arches_sparql/logs
+arches_sparql/export_deliverables
+arches_sparql/cantaloupe/*
+arches_sparql/staticfiles
+arches_sparql/media/packages
+arches_sparql/media/build/
+arches_sparql/uploadedfiles/*
+arches_sparql/settings_local.py
+webpack-stats.json
+.vscode/
+*.egg-info
+.DS_STORE
+CACHE
+frontend_configuration
+
+# Packaging
+build/
+dist/
