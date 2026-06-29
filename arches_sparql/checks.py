@@ -1,4 +1,4 @@
-from django.core.checks import Error, Warning, register
+from django.core.checks import Warning, register
 
 
 @register()
@@ -24,10 +24,10 @@ def check_triplestore_url(app_configs, **kwargs):
 
     if not getattr(settings, "ARCHES_SPARQL_TRIPLESTORE_URL", ""):
         return [
-            Error(
+            Warning(
                 "ARCHES_SPARQL_TRIPLESTORE_URL is not configured.",
                 hint="Add ARCHES_SPARQL_TRIPLESTORE_URL = 'http://host:port' to settings.",
-                id="arches_sparql.E001",
+                id="arches_sparql.W002",
             )
         ]
     return []
