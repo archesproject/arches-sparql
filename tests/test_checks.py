@@ -34,10 +34,10 @@ class CheckNamespaceTests(SimpleTestCase):
 class CheckTriplestoreUrlTests(SimpleTestCase):
 
     @override_settings(ARCHES_SPARQL_TRIPLESTORE_URL="")
-    def test_empty_triplestore_url_returns_error(self):
+    def test_empty_triplestore_url_returns_warning(self):
         issues = check_triplestore_url(None)
         self.assertEqual(len(issues), 1)
-        self.assertEqual(issues[0].id, "arches_sparql.E001")
+        self.assertEqual(issues[0].id, "arches_sparql.W002")
 
     @override_settings(ARCHES_SPARQL_TRIPLESTORE_URL="http://localhost:3030")
     def test_configured_triplestore_url_returns_no_issues(self):
