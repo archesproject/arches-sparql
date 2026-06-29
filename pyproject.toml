@@ -12,16 +12,16 @@ classifiers = [
     "Programming Language :: Python",
     "Programming Language :: Python :: 3",
     "Programming Language :: Python :: 3 :: Only",
-    "Programming Language :: Python :: 3.11",
     "Programming Language :: Python :: 3.12",
     "Programming Language :: Python :: 3.13",
+    "Programming Language :: Python :: 3.14",
     "Framework :: Django",
-    "Framework :: Django :: 5.2",
+    "Framework :: Django :: 6.0",
     "Intended Audience :: Developers",
     "Intended Audience :: Science/Research",
     "Intended Audience :: Information Technology",
 ]
-requires-python = ">=3.11"
+requires-python = ">=3.12"
 dependencies = [
     "arches @ git+https://github.com/archesproject/arches@dev/8.2.x",
     "shapely",
@@ -32,9 +32,9 @@ version = "0.0.1"
 dev = [
     "black==24.4.2",
     "coverage",
-    "django-silk==5.1.0",
+    "django-silk==5.4.3",
     "livereload",
-    "pre-commit==3.8.0",
+    "pre-commit==4.5.1",
     "sst",
 ]
 

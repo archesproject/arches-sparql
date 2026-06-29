@@ -18,10 +18,7 @@
         "vitest": "vitest --run --coverage"
     },
     "dependencies": {
-        "arches": "archesproject/arches#stable/8.1.2"
-    },
-    "devDependencies": {
-        "arches-dev-dependencies": "archesproject/arches-dev-dependencies#stable/8.1.2"
+        "arches": "archesproject/arches#dev/8.2.x"
     },
     "nodeModulesPaths": {
     },
