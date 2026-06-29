@@ -1,0 +1,10 @@
+{% extends "base-root.htm" %}
+{% load i18n %}
+
+{% block title %}
+{{ app_settings.APP_NAME }} - {% trans "SPARQL Explorer" %}
+{% endblock title %}
+
+{% block body %}
+<div id="sparql-explorer-mounting-point"></div>
+{% endblock body %}
