@@ -250,6 +250,11 @@ LOGGING = {
             "level": "WARNING",
             "propagate": True,
         },
+        "arches_sparql.coverage": {
+            "handlers": ["file", "console"],
+            "level": "WARNING",
+            "propagate": False,
+        },
         "django.request": {
             "handlers": ["file", "console"],
             "level": "WARNING",
@@ -331,6 +336,26 @@ EMAIL_HOST_USER = "xxxx@xxx.com"
 # EMAIL_PORT = 587
 
 DEFAULT_FROM_EMAIL = EMAIL_HOST_USER
+
+# arches-sparql triplestore configuration
+ARCHES_SPARQL_TRIPLESTORE_URL = ""  # required — e.g. "http://localhost:3030"
+ARCHES_SPARQL_DATASET = "arches"
+ARCHES_SPARQL_TRIPLESTORE_USERNAME = None
+ARCHES_SPARQL_TRIPLESTORE_PASSWORD = None
+ARCHES_SPARQL_TRIPLESTORE_TOKEN = None  # Bearer token (alternative to user/pass)
+ARCHES_SPARQL_SYNC_USER = (
+    None  # None = export all nodegroups; set to user PK for filtered export
+)
+ARCHES_SPARQL_EXCLUDE_GRAPH_IDS = (
+    []
+)  # extra graph UUIDs to skip beyond the two system ones
+ARCHES_SPARQL_REQUEST_TIMEOUT = 60  # seconds
+ARCHES_SPARQL_SYNC_BATCH_SIZE = 100  # resources per SPARQL Update transaction
+ARCHES_SPARQL_SYNC_WORKERS = 8
+ARCHES_SPARQL_VOID_VOCABULARIES = [
+    "http://www.cidoc-crm.org/cidoc-crm/",
+    "http://www.w3.org/2004/02/skos/core#",
+]
 
 CELERY_BROKER_URL = ""  # RabbitMQ --> "amqp://guest:guest@localhost",  Redis --> "redis://localhost:6379/0"
 CELERY_ACCEPT_CONTENT = ["json"]

@@ -2,9 +2,14 @@ from django.conf import settings
 from django.conf.urls.static import static
 from django.conf.urls.i18n import i18n_patterns
 from django.urls import include, path
+from arches_sparql.views.api.sparql import SparqlQueryView
+from arches_sparql.views.api.void import VoidView
+from arches_sparql.views.sparql_explorer import SparqlExplorerView
 
 urlpatterns = [
-    # project-level urls
+    path("sparql-explorer", SparqlExplorerView.as_view(), name="sparql-explorer"),
+    path("api/sparql", SparqlQueryView.as_view(), name="sparql"),
+    path("api/void", VoidView.as_view(), name="void"),
 ]
 
 handler400 = "arches.app.views.main.custom_400"

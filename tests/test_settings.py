@@ -65,10 +65,16 @@ LOGGING["loggers"]["arches"]["level"] = "ERROR"
 
 ELASTICSEARCH_PREFIX = "test"
 
+ARCHES_SPARQL_TRIPLESTORE_URL = "http://localhost:3030"
+ARCHES_SPARQL_DATASET = "test"
+
 TEST_RUNNER = "arches.test.runner.ArchesTestRunner"
-SILENCED_SYSTEM_CHECKS.append(
+SILENCED_SYSTEM_CHECKS += [
     "arches.W001",  # Cache backend does not support rate-limiting
-)
+    "arches.E002",  # git-installed arches doesn't satisfy semver requirement check
+    "arches_sparql.W001",  # localhost namespace is expected in test environment
+    "staticfiles.W004",  # media/build dir doesn't exist until webpack runs
+]
 
 ELASTICSEARCH_HOSTS = [
     {"scheme": "http", "host": "localhost", "port": ELASTICSEARCH_HTTP_PORT}
