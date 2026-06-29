@@ -40,6 +40,10 @@ class Migration(migrations.Migration):
                 ),
                 ("error_message", models.TextField(blank=True)),
             ],
-            options={"app_label": "arches_sparql"},
+            options={
+                "app_label": "arches_sparql",
+                "verbose_name": "triplestore sync log",
+                "verbose_name_plural": "triplestore sync logs",
+            },
         ),
     ]
