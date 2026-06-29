@@ -23,7 +23,7 @@ classifiers = [
 ]
 requires-python = ">=3.11"
 dependencies = [
-    "arches @ git+https://github.com/archesproject/arches@dev/8.1.x",
+    "arches @ git+https://github.com/archesproject/arches@dev/8.2.x",
     "shapely",
 ]
 version = "0.0.1"
